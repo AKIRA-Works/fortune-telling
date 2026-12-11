@@ -3,7 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>すっごい適当な占い | 根拠ゼロの運命診断</title>
+    <title>すっごい適当な占い｜根拠ゼロ・責任ゼロのゆる占い</title>
+
+    <!-- OGP & Twitter Card 設定（SNSシェア時に大きな画像カードを表示） -->
+    <meta property="og:title" content="すっごい適当な占い｜根拠ゼロ・責任ゼロのゆる占い">
+    <meta property="og:description" content="水晶玉をタップするだけ！何千万通りの組み合わせから、適当すぎるお告げとラッキーアイテムを授けます。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="すっごい適当な占い">
+    <meta property="og:image" content="./ogp.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="すっごい適当な占い｜根拠ゼロ・責任ゼロのゆる占い">
+    <meta name="twitter:description" content="水晶玉をタップするだけ！何千万通りの組み合わせから、適当すぎるお告げとラッキーアイテムを授けます。">
+    <meta name="twitter:image" content="./ogp.png">
 
     <!-- ホーム画面追加・全画面スタンドアロン起動設定 -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,8 +26,8 @@
     <meta name="theme-color" content="#1a0b2e">
 
     <!-- アプリアイコン＆マニフェスト（JSで512x512の高解像度PNG Data URLへ動的差し替え） -->
-    <link id="apple-touch-icon" rel="apple-touch-icon" sizes="512x512" href="icon.png">
-    <link id="favicon-icon" rel="icon" type="image/png" sizes="512x512" href="icon.png">
+    <link id="apple-touch-icon" rel="apple-touch-icon" sizes="512x512" href="./icon.png">
+    <link id="favicon-icon" rel="icon" type="image/png" sizes="512x512" href="./icon.png">
     <link id="web-manifest" rel="manifest">
 
     <!-- Tailwind CSS -->
@@ -51,15 +64,15 @@
             animation: floatSlow 3.6s ease-in-out infinite;
         }
 
-        /* 激しく適当に震えるアニメーション（占い中） */
+        /* ぷるんと揺れて光るアニメーション（占い中） */
         @keyframes shakeWild {
-            0% { transform: translate(0, 0) rotate(0deg) scale(1.05); }
-            15% { transform: translate(-11px, -7px) rotate(-11deg) scale(1.1); }
-            30% { transform: translate(13px, 5px) rotate(13deg) scale(1.06); }
-            45% { transform: translate(-9px, 9px) rotate(-8deg) scale(1.12); }
-            60% { transform: translate(11px, -9px) rotate(10deg) scale(1.08); }
-            75% { transform: translate(-7px, -4px) rotate(-13deg) scale(1.1); }
-            90% { transform: translate(9px, 7px) rotate(8deg) scale(1.05); }
+            0% { transform: translate(0, 0) rotate(0deg) scale(1.04); }
+            15% { transform: translate(-10px, -6px) rotate(-10deg) scale(1.12, 0.94); }
+            30% { transform: translate(12px, 5px) rotate(12deg) scale(0.95, 1.1); }
+            45% { transform: translate(-8px, 8px) rotate(-8deg) scale(1.1, 0.96); }
+            60% { transform: translate(10px, -8px) rotate(10deg) scale(0.96, 1.09); }
+            75% { transform: translate(-6px, -4px) rotate(-11deg) scale(1.08, 0.96); }
+            90% { transform: translate(8px, 6px) rotate(7deg) scale(1.03); }
             100% { transform: translate(0, 0) rotate(0deg) scale(1); }
         }
         .animate-shake-wild {
@@ -79,7 +92,7 @@
         /* 背景の星屑きらめき */
         @keyframes twinkle {
             0%, 100% { opacity: 0.2; transform: scale(0.85); }
-            50% { opacity: 0.85; transform: scale(1.2); }
+            50% { opacity: 0.9; transform: scale(1.22); }
         }
         .star {
             position: fixed;
@@ -91,15 +104,15 @@
 
         /* 水晶玉の光沢ドロップシャドウ */
         .crystal-glow {
-            filter: drop-shadow(0 0 24px rgba(192, 132, 252, 0.45));
+            filter: drop-shadow(0 0 24px rgba(192, 132, 252, 0.48));
         }
         .crystal-glow-active {
-            filter: drop-shadow(0 0 42px rgba(244, 114, 182, 0.9));
+            filter: drop-shadow(0 0 44px rgba(244, 114, 182, 0.95));
         }
 
         /* ガラスモーフィズムカード */
         .glass-card {
-            background: rgba(24, 12, 46, 0.72);
+            background: rgba(24, 12, 46, 0.74);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1.5px solid rgba(192, 132, 252, 0.32);
@@ -113,6 +126,15 @@
         .btn-pop:active {
             transform: translateY(4px);
             box-shadow: 0 2px 0 #6b21a8, 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-x {
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            box-shadow: 0 4px 0 #000000, 0 8px 16px rgba(0, 0, 0, 0.35);
+        }
+        .btn-x:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #000000;
         }
 
         .btn-sub {
@@ -137,7 +159,7 @@
         <header class="text-center mb-4">
             <div class="inline-flex items-center gap-1.5 bg-purple-950/75 border border-purple-400/30 rounded-full px-3.5 py-1 text-xs font-bold text-purple-200 mb-2 tracking-wider shadow-sm">
                 <span>✨</span>
-                <span>責任は一切負いません</span>
+                <span>根拠ゼロ・責任ゼロ</span>
                 <span>✨</span>
             </div>
             <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-pink-200 to-purple-200 drop-shadow-sm">
@@ -156,8 +178,8 @@
                 <svg viewBox="0 0 200 200" class="w-full h-full overflow-visible">
                     <defs>
                         <radialGradient id="orbGrad" cx="35%" cy="30%" r="65%">
-                            <stop offset="0%" stop-color="#fdf4ff" stop-opacity="0.96"/>
-                            <stop offset="30%" stop-color="#d8b4fe" stop-opacity="0.86"/>
+                            <stop offset="0%" stop-color="#fdf4ff" stop-opacity="0.97"/>
+                            <stop offset="30%" stop-color="#d8b4fe" stop-opacity="0.88"/>
                             <stop offset="72%" stop-color="#7e22ce" stop-opacity="0.92"/>
                             <stop offset="100%" stop-color="#3b0764" stop-opacity="0.98"/>
                         </radialGradient>
@@ -175,15 +197,15 @@
                     <circle cx="100" cy="92" r="68" fill="url(#orbGrad)" stroke="#f3e8ff" stroke-width="2.2"/>
 
                     <!-- ハイライト -->
-                    <ellipse cx="74" cy="62" rx="18" ry="10" transform="rotate(-30 74 62)" fill="#ffffff" opacity="0.65"/>
+                    <ellipse cx="74" cy="62" rx="18" ry="10" transform="rotate(-30 74 62)" fill="#ffffff" opacity="0.68"/>
                     <circle cx="58" cy="78" r="4" fill="#ffffff" opacity="0.5"/>
 
                     <!-- 通常時のゆるい顔 -->
                     <g id="orb-face" transform="translate(0, 4)">
                         <path d="M 78 88 Q 84 84 90 88" fill="none" stroke="#3b0764" stroke-width="3.5" stroke-linecap="round"/>
                         <path d="M 110 88 Q 116 84 122 88" fill="none" stroke="#3b0764" stroke-width="3.5" stroke-linecap="round"/>
-                        <ellipse cx="74" cy="96" rx="6" ry="3.5" fill="#f472b6" opacity="0.65"/>
-                        <ellipse cx="126" cy="96" rx="6" ry="3.5" fill="#f472b6" opacity="0.65"/>
+                        <ellipse cx="74" cy="96" rx="6" ry="3.5" fill="#f472b6" opacity="0.68"/>
+                        <ellipse cx="126" cy="96" rx="6" ry="3.5" fill="#f472b6" opacity="0.68"/>
                         <path d="M 94 98 Q 100 103 106 98" fill="none" stroke="#3b0764" stroke-width="3" stroke-linecap="round"/>
                     </g>
 
@@ -227,7 +249,7 @@
                 <div class="text-center my-2.5">
                     <p class="text-[11px] font-bold text-purple-300 tracking-widest mb-1">▼ 今日の運勢ランク ▼</p>
                     <h2 id="res-rank" class="text-2xl sm:text-3xl font-black text-amber-300 drop-shadow leading-tight">
-                        たぶん大吉（知らんけど）
+                        超大吉（適当）
                     </h2>
                 </div>
 
@@ -237,7 +259,7 @@
                         適当なお告げ
                     </span>
                     <p id="res-message" class="text-base sm:text-lg font-bold text-white leading-relaxed pt-1">
-                        今日は左足から靴下を履くと、特に何も起きません。
+                        今日のあなたの運勢は、冷蔵庫の奥にある賞味期限不明のドレッシングに委ねられています。
                     </p>
                 </div>
 
@@ -254,7 +276,7 @@
                         <div id="res-random-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-pink-500 to-purple-500 transition-all duration-500" style="width: 99%;"></div>
                     </div>
                     <p id="res-random-comment" class="text-xs font-bold text-purple-200 mt-1.5 text-right">
-                        ほぼサイコロで決めました
+                        もはや占う気ゼロ
                     </p>
                 </div>
 
@@ -265,7 +287,7 @@
                         <span class="text-xl shrink-0 mt-0.5">🎁</span>
                         <div>
                             <div class="text-[11px] font-bold text-pink-300">ラッキーアイテム</div>
-                            <div id="res-item" class="font-bold text-slate-100 mt-0.5">片方だけの靴下</div>
+                            <div id="res-item" class="font-bold text-slate-100 mt-0.5">昨日食べたものの記憶</div>
                         </div>
                     </div>
 
@@ -275,8 +297,8 @@
                         <div class="flex-1">
                             <div class="text-[11px] font-bold text-sky-300">ラッキーカラー</div>
                             <div class="flex items-center gap-2 mt-0.5">
-                                <span id="res-color-swatch" class="inline-block w-4 h-4 rounded-full border border-white/60 shadow-sm shrink-0" style="background-color: #8b5a2b;"></span>
-                                <span id="res-color" class="font-bold text-slate-100">だいたい茶色</span>
+                                <span id="res-color-swatch" class="inline-block w-4 h-4 rounded-full border border-white/60 shadow-sm shrink-0" style="background-color: #7dd3fc;"></span>
+                                <span id="res-color" class="font-bold text-slate-100">ほぼ透明な水色</span>
                             </div>
                         </div>
                     </div>
@@ -286,7 +308,7 @@
                         <span class="text-xl shrink-0 mt-0.5">🏃</span>
                         <div>
                             <div class="text-[11px] font-bold text-emerald-300">ラッキーアクション</div>
-                            <div id="res-action" class="font-bold text-slate-100 mt-0.5">3秒だけ天井を見つめてすぐ忘れる</div>
+                            <div id="res-action" class="font-bold text-slate-100 mt-0.5">スマホを置いて天井を5秒見つめる</div>
                         </div>
                     </div>
                 </div>
@@ -298,10 +320,18 @@
                         <span>もう一回適当に占う</span>
                     </button>
 
-                    <button onclick="copyResult()" class="w-full py-3 px-4 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-100 font-bold text-sm btn-sub flex items-center justify-center gap-2 cursor-pointer border border-slate-500/40">
-                        <span>📋</span>
-                        <span>結果をコピーしてシェア</span>
-                    </button>
+                    <!-- SNSシェア＆コピー横並びボタン -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-0.5">
+                        <button onclick="postToX()" class="w-full py-3 px-4 rounded-xl bg-zinc-950 hover:bg-zinc-900 text-white font-black text-sm btn-x flex items-center justify-center gap-2 cursor-pointer border border-white/25">
+                            <span class="text-base leading-none">𝕏</span>
+                            <span>結果をXにポスト</span>
+                        </button>
+
+                        <button onclick="copyResult()" class="w-full py-3 px-4 rounded-xl bg-slate-800/95 hover:bg-slate-700 text-slate-100 font-bold text-sm btn-sub flex items-center justify-center gap-2 cursor-pointer border border-slate-500/40">
+                            <span>📋</span>
+                            <span>結果をコピー</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -326,70 +356,85 @@
 
     </main>
 
-    <!-- フッター（ホーム画面アイコン確認・保存ボタン付き） -->
+    <!-- フッター（ホーム画面アイコン・OGP画像確認・保存ボタン付き） -->
     <footer class="relative z-10 mt-7 w-full max-w-[460px] flex flex-col items-center gap-2.5 text-center">
-        <button onclick="openIconModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 active:scale-95 border border-purple-300/30 text-xs font-bold text-purple-100 transition-all shadow-sm cursor-pointer">
+        <button onclick="openAssetModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 active:scale-95 border border-purple-300/30 text-xs font-bold text-purple-100 transition-all shadow-sm cursor-pointer">
             <span>📱</span>
-            <span>ホーム画面アイコン確認・保存</span>
+            <span>ホーム画面アイコン・OGP画像保存</span>
         </button>
         <p class="text-[11px] text-purple-300/60">
             ※この占いの結果はすべて乱数とノリで生成されています。
         </p>
     </footer>
 
-    <!-- ホーム画面アイコン確認＆保存モーダル -->
-    <div id="icon-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="closeIconModalOnBackdrop(event)">
-        <div class="glass-card w-full max-w-[400px] rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-purple-400/50 text-slate-100 animate-pop-in relative max-h-[90vh] overflow-y-auto">
+    <!-- ホーム画面アイコン＆OGP画像確認・保存モーダル -->
+    <div id="asset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="closeAssetModalOnBackdrop(event)">
+        <div class="glass-card w-full max-w-[430px] rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-purple-400/50 text-slate-100 animate-pop-in relative max-h-[90vh] overflow-y-auto">
             <!-- 閉じるボタン -->
-            <button onclick="closeIconModal()" aria-label="閉じる" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold text-purple-200 cursor-pointer">
+            <button onclick="closeAssetModal()" aria-label="閉じる" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold text-purple-200 cursor-pointer">
                 ✕
             </button>
 
             <h3 class="text-lg font-black text-amber-200 flex items-center gap-2 pr-8">
                 <span>📱</span>
-                <span>ホーム画面アイコン設定</span>
+                <span>アイコン &amp; SNSシェア画像</span>
             </h3>
             <p class="text-xs text-purple-200/85 mt-1 leading-relaxed">
-                このページは単一HTMLのまま、スマホのホーム画面追加時に専用アプリアイコン＆全画面表示になるよう自動設定済みです！
+                ホーム画面追加時の専用アイコンと、X・LINEにURLを貼った際に表示されるOGP画像を自動生成しています。
             </p>
 
-            <!-- 生成されたアイコンの実物プレビュー -->
-            <div class="my-4 flex flex-col items-center bg-purple-950/60 border border-purple-400/25 rounded-2xl p-4">
-                <div class="relative">
-                    <img id="preview-icon-img" alt="適当占いアプリアイコン" class="w-24 h-24 rounded-[22px] shadow-xl border border-white/20 object-cover" />
-                    <span class="absolute -bottom-1.5 -right-2 bg-emerald-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full shadow">
-                        512px
-                    </span>
+            <!-- 1. アプリアイコンプレビュー & ダウンロード -->
+            <div class="my-3.5 bg-purple-950/60 border border-purple-400/25 rounded-2xl p-3.5">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-black text-pink-200">① ホーム画面アプリアイコン</span>
+                    <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold px-2 py-0.5 rounded-full">512 × 512 px</span>
                 </div>
-                <span class="text-xs font-bold text-white mt-2 tracking-wide">適当占い</span>
-                <span class="text-[10px] text-purple-300 mt-0.5">▲ ホーム画面での表示イメージ</span>
+                <div class="flex items-center gap-3.5">
+                    <img id="preview-icon-img" alt="適当占いアプリアイコン" class="w-16 h-16 rounded-2xl shadow-lg border border-white/20 object-cover shrink-0" />
+                    <div class="flex-1 text-left">
+                        <p class="text-xs font-bold text-white">icon.png</p>
+                        <p class="text-[11px] text-purple-200/80 mt-0.5 leading-snug">
+                            スマホの「ホーム画面に追加」で専用アイコン＆全画面アプリとして起動します。
+                        </p>
+                        <button onclick="downloadAppIcon()" class="mt-2 py-1.5 px-3 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow flex items-center gap-1.5 cursor-pointer">
+                            <span>💾</span>
+                            <span>icon.png を保存</span>
+                        </button>
+                    </div>
+                </div>
             </div>
 
-            <!-- iOS / Android 追加手順 -->
-            <div class="space-y-2 text-xs bg-white/5 rounded-2xl p-3.5 border border-white/10">
+            <!-- 2. OGP画像プレビュー & ダウンロード -->
+            <div class="my-3.5 bg-purple-950/60 border border-purple-400/25 rounded-2xl p-3.5">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-black text-sky-200">② SNSリンクカード用 OGP画像</span>
+                    <span class="bg-sky-500/20 text-sky-300 border border-sky-400/30 text-[10px] font-bold px-2 py-0.5 rounded-full">1200 × 630 px</span>
+                </div>
+                <img id="preview-ogp-img" alt="OGP画像プレビュー" class="w-full h-auto rounded-xl shadow-lg border border-white/20 object-cover" />
+                <div class="mt-2.5 flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-slate-200">ogp.png（X / LINE / note用）</span>
+                    <button onclick="downloadOgpImage()" class="py-1.5 px-3 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-xs shadow flex items-center gap-1.5 cursor-pointer shrink-0">
+                        <span>💾</span>
+                        <span>ogp.png を保存</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- GitHub Pages等での設置ガイド & スマホ追加手順 -->
+            <div class="space-y-2 text-[11px] bg-white/5 rounded-2xl p-3.5 border border-white/10 leading-relaxed">
                 <div>
-                    <p class="font-bold text-pink-300">🍎 iPhone (Safari) の場合</p>
-                    <p class="text-slate-200 mt-0.5 leading-relaxed">
-                        画面下の共有ボタン <span class="inline-block bg-white/15 px-1.5 rounded text-[11px]">[↑]</span> →「ホーム画面に追加」をタップ
+                    <p class="font-bold text-amber-200">🌐 Web公開・GitHub Pagesでの設置方法</p>
+                    <p class="text-slate-200 mt-0.5">
+                        このHTMLファイルと同じフォルダに保存した <code class="bg-white/15 px-1 rounded">icon.png</code> と <code class="bg-white/15 px-1 rounded">ogp.png</code> を並べてアップロードするだけで、SNSシェア時に大きな画像カードが自動表示されます。
                     </p>
                 </div>
                 <div class="border-t border-white/10 pt-2">
-                    <p class="font-bold text-emerald-300">🤖 Android (Chrome) の場合</p>
-                    <p class="text-slate-200 mt-0.5 leading-relaxed">
-                        右上のメニュー <span class="inline-block bg-white/15 px-1.5 rounded text-[11px]">[⋮]</span> →「ホーム画面に追加」または「アプリをインストール」をタップ
+                    <p class="font-bold text-pink-300">📱 スマホのホーム画面に追加する手順</p>
+                    <p class="text-slate-200 mt-0.5">
+                        ・iPhone (Safari)：画面下の共有 <span class="bg-white/15 px-1 rounded">[↑]</span> →「ホーム画面に追加」<br>
+                        ・Android (Chrome)：右上メニュー <span class="bg-white/15 px-1 rounded">[⋮]</span> →「ホーム画面に追加」
                     </p>
                 </div>
-            </div>
-
-            <!-- 静的ホスティング用のPNG保存ボタン -->
-            <div class="mt-4 flex flex-col gap-2">
-                <button onclick="downloadAppIcon()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-98 transition-transform">
-                    <span>💾</span>
-                    <span>icon.png をダウンロード</span>
-                </button>
-                <p class="text-[10px] text-purple-300/75 text-center">
-                    ※GitHub Pages等に配置する際、同じフォルダに <code>icon.png</code> を置くとさらに確実です。
-                </p>
             </div>
         </div>
     </div>
@@ -402,57 +447,54 @@
 
     <script>
         // ==========================================
-        // 1. オフスクリーンCanvasによる512x512アイコン自動生成 & PWA注入
+        // 1. オフスクリーンCanvasによる 512x512 アイコン & 1200x630 OGP画像自動生成
         // ==========================================
         let generatedIconDataUrl = '';
+        let generatedOgpDataUrl = '';
 
-        function initAppIconAndManifest() {
-            const canvas = document.createElement('canvas');
-            const size = 512;
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
+        function initAssetsAndManifest() {
+            generateAppIcon();
+            generateOgpImage();
+        }
 
-            // 1. 紫〜紺の神秘グラデーション背景
-            const bgGrad = ctx.createLinearGradient(0, 0, size, size);
-            bgGrad.addColorStop(0, '#1a0b2e');
-            bgGrad.addColorStop(0.5, '#3b1578');
-            bgGrad.addColorStop(1, '#181c4b');
-            ctx.fillStyle = bgGrad;
-            ctx.fillRect(0, 0, size, size);
+        // 角丸矩形パス描画ヘルパー
+        function roundRectPath(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
 
-            // 背景の淡い光の輪（後光）
-            const haloGrad = ctx.createRadialGradient(256, 215, 20, 256, 215, 220);
-            haloGrad.addColorStop(0, 'rgba(232, 121, 249, 0.45)');
-            haloGrad.addColorStop(0.6, 'rgba(139, 92, 246, 0.15)');
-            haloGrad.addColorStop(1, 'rgba(26, 11, 46, 0)');
-            ctx.fillStyle = haloGrad;
-            ctx.fillRect(0, 0, size, size);
+        // キラキラ星描画ヘルパー
+        function drawSparkle(ctx, cx, cy, r, color) {
+            ctx.save();
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - r);
+            ctx.quadraticCurveTo(cx, cy, cx + r, cy);
+            ctx.quadraticCurveTo(cx, cy, cx, cy + r);
+            ctx.quadraticCurveTo(cx, cy, cx - r, cy);
+            ctx.quadraticCurveTo(cx, cy, cx, cy - r);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
 
-            // 2. キラキラ星の描画
-            function drawSparkle(cx, cy, r, color) {
-                ctx.save();
-                ctx.fillStyle = color;
-                ctx.beginPath();
-                ctx.moveTo(cx, cy - r);
-                ctx.quadraticCurveTo(cx, cy, cx + r, cy);
-                ctx.quadraticCurveTo(cx, cy, cx, cy + r);
-                ctx.quadraticCurveTo(cx, cy, cx - r, cy);
-                ctx.quadraticCurveTo(cx, cy, cx, cy - r);
-                ctx.closePath();
-                ctx.fill();
-                ctx.restore();
-            }
+        // 共通の水晶玉キャラクター描画ヘルパー（中心座標 cx, cy、スケール scale）
+        function drawCrystalOrbCharacter(ctx, cx, cy, scale) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.scale(scale, scale);
 
-            drawSparkle(92, 95, 22, '#fde047');
-            drawSparkle(420, 88, 26, '#f9a8d4');
-            drawSparkle(78, 265, 15, '#c4b5fd');
-            drawSparkle(435, 245, 18, '#fde047');
-            drawSparkle(145, 58, 12, '#ffffff');
-            drawSparkle(365, 55, 11, '#ffffff');
-
-            // 3. 水晶玉の台座
-            const baseGrad = ctx.createLinearGradient(150, 320, 362, 320);
+            // 台座
+            const baseGrad = ctx.createLinearGradient(-106, 114, 106, 114);
             baseGrad.addColorStop(0, '#b45309');
             baseGrad.addColorStop(0.5, '#fbbf24');
             baseGrad.addColorStop(1, '#92400e');
@@ -461,49 +503,46 @@
             ctx.strokeStyle = '#78350f';
             ctx.lineWidth = 5;
             ctx.beginPath();
-            ctx.moveTo(165, 322);
-            ctx.lineTo(347, 322);
-            ctx.lineTo(368, 362);
-            ctx.quadraticCurveTo(256, 372, 144, 362);
+            ctx.moveTo(-91, 116);
+            ctx.lineTo(91, 116);
+            ctx.lineTo(112, 156);
+            ctx.quadraticCurveTo(0, 166, -112, 156);
             ctx.closePath();
             ctx.fill();
             ctx.stroke();
 
             // 台座の上縁リング
             ctx.fillStyle = '#fde68a';
-            roundRectPath(ctx, 174, 310, 164, 18, 9);
+            roundRectPath(ctx, -82, 104, 164, 18, 9);
             ctx.fill();
             ctx.stroke();
 
-            // 4. 水晶玉本体（256, 206, 半径130）
-            const orbX = 256;
-            const orbY = 206;
+            // 水晶玉本体（半径130）
             const orbR = 130;
-
-            const orbGrad = ctx.createRadialGradient(orbX - 42, orbY - 45, 12, orbX, orbY, orbR);
+            const orbGrad = ctx.createRadialGradient(-42, -45, 12, 0, 0, orbR);
             orbGrad.addColorStop(0, '#fdf4ff');
             orbGrad.addColorStop(0.28, '#e9d5ff');
             orbGrad.addColorStop(0.68, '#9333ea');
             orbGrad.addColorStop(1, '#3b0764');
 
             ctx.save();
-            ctx.shadowColor = 'rgba(216, 180, 254, 0.6)';
+            ctx.shadowColor = 'rgba(216, 180, 254, 0.65)';
             ctx.shadowBlur = 24;
             ctx.fillStyle = orbGrad;
             ctx.beginPath();
-            ctx.arc(orbX, orbY, orbR, 0, Math.PI * 2);
+            ctx.arc(0, 0, orbR, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
 
             ctx.strokeStyle = '#f3e8ff';
             ctx.lineWidth = 5;
             ctx.beginPath();
-            ctx.arc(orbX, orbY, orbR, 0, Math.PI * 2);
+            ctx.arc(0, 0, orbR, 0, Math.PI * 2);
             ctx.stroke();
 
             // 水晶のハイライト（つや）
             ctx.save();
-            ctx.translate(orbX - 50, orbY - 58);
+            ctx.translate(-50, -58);
             ctx.rotate(-30 * Math.PI / 180);
             ctx.fillStyle = 'rgba(255, 255, 255, 0.68)';
             ctx.beginPath();
@@ -513,48 +552,85 @@
 
             ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
             ctx.beginPath();
-            ctx.arc(orbX - 80, orbY - 26, 8, 0, Math.PI * 2);
+            ctx.arc(-80, -26, 8, 0, Math.PI * 2);
             ctx.fill();
 
-            // 5. 水晶の中のゆるい表情
+            // 水晶の中のゆるい表情
             ctx.strokeStyle = '#2e1065';
             ctx.lineWidth = 7;
             ctx.lineCap = 'round';
 
-            // 左目（ゆるいアーチ）
+            // 左目
             ctx.beginPath();
-            ctx.moveTo(208, 202);
-            ctx.quadraticCurveTo(222, 190, 236, 202);
+            ctx.moveTo(-48, -4);
+            ctx.quadraticCurveTo(-34, -16, -20, -4);
             ctx.stroke();
 
-            // 右目（ゆるいアーチ）
+            // 右目
             ctx.beginPath();
-            ctx.moveTo(276, 202);
-            ctx.quadraticCurveTo(290, 190, 304, 202);
+            ctx.moveTo(20, -4);
+            ctx.quadraticCurveTo(34, -16, 48, -4);
             ctx.stroke();
 
             // ほっぺ
             ctx.fillStyle = 'rgba(244, 114, 182, 0.68)';
             ctx.beginPath();
-            ctx.ellipse(202, 222, 14, 8, 0, 0, Math.PI * 2);
+            ctx.ellipse(-54, 16, 14, 8, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.beginPath();
-            ctx.ellipse(310, 222, 14, 8, 0, 0, Math.PI * 2);
+            ctx.ellipse(54, 16, 14, 8, 0, 0, Math.PI * 2);
             ctx.fill();
 
             // ゆるい口
             ctx.beginPath();
-            ctx.moveTo(244, 226);
-            ctx.quadraticCurveTo(256, 238, 268, 226);
+            ctx.moveTo(-12, 20);
+            ctx.quadraticCurveTo(0, 32, 12, 20);
             ctx.stroke();
 
-            // 6. 下部リボンに「適当占い」の文字
+            ctx.restore();
+        }
+
+        // ① 512x512 アプリアイコン生成＆PWAマニフェスト注入
+        function generateAppIcon() {
+            const canvas = document.createElement('canvas');
+            const size = 512;
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // 神秘グラデーション背景
+            const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+            bgGrad.addColorStop(0, '#1a0b2e');
+            bgGrad.addColorStop(0.5, '#3b1578');
+            bgGrad.addColorStop(1, '#181c4b');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, size, size);
+
+            // 後光
+            const haloGrad = ctx.createRadialGradient(256, 215, 20, 256, 215, 220);
+            haloGrad.addColorStop(0, 'rgba(232, 121, 249, 0.45)');
+            haloGrad.addColorStop(0.6, 'rgba(139, 92, 246, 0.15)');
+            haloGrad.addColorStop(1, 'rgba(26, 11, 46, 0)');
+            ctx.fillStyle = haloGrad;
+            ctx.fillRect(0, 0, size, size);
+
+            // 星屑
+            drawSparkle(ctx, 92, 95, 22, '#fde047');
+            drawSparkle(ctx, 420, 88, 26, '#f9a8d4');
+            drawSparkle(ctx, 78, 265, 15, '#c4b5fd');
+            drawSparkle(ctx, 435, 245, 18, '#fde047');
+            drawSparkle(ctx, 145, 58, 12, '#ffffff');
+            drawSparkle(ctx, 365, 55, 11, '#ffffff');
+
+            // 水晶玉キャラ
+            drawCrystalOrbCharacter(ctx, 256, 206, 1.0);
+
+            // 下部リボンに「適当占い」
             const ribbonX = 56;
             const ribbonY = 392;
             const ribbonW = 400;
             const ribbonH = 78;
 
-            // リボン左右の折り返し飾り
             ctx.fillStyle = '#be185d';
             ctx.beginPath();
             ctx.moveTo(34, ribbonY + 14);
@@ -574,7 +650,6 @@
             ctx.closePath();
             ctx.fill();
 
-            // リボン本体
             const ribbonGrad = ctx.createLinearGradient(ribbonX, ribbonY, ribbonX + ribbonW, ribbonY);
             ribbonGrad.addColorStop(0, '#ec4899');
             ribbonGrad.addColorStop(0.5, '#db2777');
@@ -587,7 +662,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // リボン内テキスト「適当占い」
             ctx.fillStyle = '#ffffff';
             ctx.font = '900 46px "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif';
             ctx.textAlign = 'center';
@@ -597,10 +671,8 @@
             ctx.shadowOffsetY = 3;
             ctx.fillText('適当占い', size / 2, ribbonY + ribbonH / 2 + 2);
 
-            // PNG Data URLを取得
             generatedIconDataUrl = canvas.toDataURL('image/png');
 
-            // 7. <link> タグおよび Web App Manifest へ動的に注入
             const appleIcon = document.getElementById('apple-touch-icon');
             const favIcon = document.getElementById('favicon-icon');
             const manifestLink = document.getElementById('web-manifest');
@@ -611,7 +683,7 @@
             const manifestObj = {
                 name: 'すっごい適当な占い',
                 short_name: '適当占い',
-                description: '宇宙の神秘とか特に使わずに、今の気分で占う根拠ゼロの占いアプリ',
+                description: '水晶玉をタップするだけ！根拠ゼロ・責任ゼロのゆる占いアプリ',
                 start_url: window.location.href,
                 display: 'standalone',
                 background_color: '#1a0b2e',
@@ -629,31 +701,131 @@
             const manifestDataUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
             if (manifestLink) manifestLink.href = manifestDataUrl;
 
-            // モーダル内プレビュー画像にもセット
             const previewImg = document.getElementById('preview-icon-img');
             if (previewImg) previewImg.src = generatedIconDataUrl;
         }
 
-        // 角丸矩形パス描画ヘルパー
-        function roundRectPath(ctx, x, y, width, height, radius) {
+        // ② 1200x630 OGP画像（SNSシェアカード用）自動生成
+        function generateOgpImage() {
+            const canvas = document.createElement('canvas');
+            const w = 1200;
+            const h = 630;
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+
+            // 1. 夜空グラデーション背景
+            const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+            bgGrad.addColorStop(0, '#160829');
+            bgGrad.addColorStop(0.5, '#2e1065');
+            bgGrad.addColorStop(1, '#171942');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // 外周の装飾フレーム
+            ctx.strokeStyle = 'rgba(216, 180, 254, 0.35)';
+            ctx.lineWidth = 4;
+            roundRectPath(ctx, 26, 26, w - 52, h - 52, 34);
+            ctx.stroke();
+
+            // 右側の水晶玉後ろの光輪
+            const orbCenterX = 910;
+            const orbCenterY = 305;
+            const haloGrad = ctx.createRadialGradient(orbCenterX, orbCenterY, 30, orbCenterX, orbCenterY, 280);
+            haloGrad.addColorStop(0, 'rgba(244, 114, 182, 0.48)');
+            haloGrad.addColorStop(0.55, 'rgba(168, 85, 247, 0.18)');
+            haloGrad.addColorStop(1, 'rgba(22, 8, 41, 0)');
+            ctx.fillStyle = haloGrad;
+            ctx.fillRect(580, 20, 600, 590);
+
+            // 点線の魔法陣リング
+            ctx.save();
+            ctx.strokeStyle = 'rgba(240, 171, 252, 0.45)';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([12, 14]);
             ctx.beginPath();
-            ctx.moveTo(x + radius, y);
-            ctx.lineTo(x + width - radius, y);
-            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
-            ctx.lineTo(x + width, y + height - radius);
-            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-            ctx.lineTo(x + radius, y + height);
-            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
-            ctx.lineTo(x, y + radius);
-            ctx.quadraticCurveTo(x, y, x + radius, y);
-            ctx.closePath();
+            ctx.arc(orbCenterX, orbCenterY, 215, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+
+            // 各地のキラキラ星
+            drawSparkle(ctx, 110, 105, 24, '#fde047');
+            drawSparkle(ctx, 630, 115, 20, '#f9a8d4');
+            drawSparkle(ctx, 1110, 120, 28, '#fde047');
+            drawSparkle(ctx, 710, 490, 22, '#c4b5fd');
+            drawSparkle(ctx, 1115, 480, 20, '#f9a8d4');
+            drawSparkle(ctx, 120, 520, 18, '#a5f3fc');
+
+            // 右側に水晶玉キャラクターを描画
+            drawCrystalOrbCharacter(ctx, orbCenterX, orbCenterY - 12, 1.32);
+
+            // 左側テキストエリア
+            const leftX = 92;
+
+            // 上部バッジ
+            ctx.fillStyle = 'rgba(88, 28, 135, 0.85)';
+            ctx.strokeStyle = 'rgba(216, 180, 254, 0.5)';
+            ctx.lineWidth = 2;
+            roundRectPath(ctx, leftX, 95, 390, 48, 24);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#f3e8ff';
+            ctx.font = '700 22px "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('✨ 根拠ゼロ・責任ゼロのゆる占い ✨', leftX + 195, 119);
+
+            // メインタイトル「すっごい適当な占い」
+            ctx.textAlign = 'left';
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+            ctx.shadowBlur = 12;
+            ctx.shadowOffsetY = 5;
+
+            const titleGrad = ctx.createLinearGradient(leftX, 180, leftX + 540, 320);
+            titleGrad.addColorStop(0, '#fde68a');
+            titleGrad.addColorStop(0.5, '#fbcfe8');
+            titleGrad.addColorStop(1, '#e9d5ff');
+            ctx.fillStyle = titleGrad;
+            ctx.font = '900 76px "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif';
+            ctx.fillText('すっごい', leftX, 220);
+            ctx.fillText('適当な占い', leftX, 310);
+
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetY = 0;
+
+            // サブコピー
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '700 26px "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif';
+            ctx.fillText('水晶玉をタップするだけで、何千万通りもの', leftX, 392);
+            ctx.fillText('シュールなお告げ＆適当度をお届けします。', leftX, 432);
+
+            // アクション風ピルボタン装飾
+            const pillGrad = ctx.createLinearGradient(leftX, 485, leftX + 350, 485);
+            pillGrad.addColorStop(0, '#ec4899');
+            pillGrad.addColorStop(0.5, '#9333ea');
+            pillGrad.addColorStop(1, '#4f46e5');
+            ctx.fillStyle = pillGrad;
+            roundRectPath(ctx, leftX, 482, 340, 64, 32);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 28px "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('🔮 今すぐ適当に占う！', leftX + 170, 514);
+
+            generatedOgpDataUrl = canvas.toDataURL('image/png');
+
+            const previewOgpImg = document.getElementById('preview-ogp-img');
+            if (previewOgpImg) previewOgpImg.src = generatedOgpDataUrl;
         }
 
         // ==========================================
-        // 2. 豊富な適当占いデータベース
+        // 2. SNS拡散向け・超拡充シュール占いデータベース
         // ==========================================
 
-        // 占い中の待機メッセージ
+        // 占い中の待機メッセージ（16種）
         const LOADING_MESSAGES = [
             "宇宙の声を適当に聞き流しています…",
             "サイコロを床に落として見失いました…",
@@ -666,11 +838,23 @@
             "Wi-Fiの電波から運命を受信中…",
             "隣の部屋のテレビの音を参考にしています…",
             "たぶんこんな感じだろうと推測中…",
-            "占い師がちょっとあくびをしています…"
+            "占い師がちょっとあくびをしています…",
+            "目をつぶってキーボードを叩いています…",
+            "冷蔵庫の残り物から未来を透視中…",
+            "過去の黒歴史をそっと閉じています…",
+            "今夜の夕飯を考えながら占っています…"
         ];
 
-        // 1. 運勢ランク（24種）
+        // 1. 運勢ランク（34種）
         const RANKS = [
+            "超大吉（適当）",
+            "占うまでもない吉",
+            "知らんけど凶",
+            "なんとかなる吉",
+            "最高かよ大吉",
+            "今日はもう寝よう吉",
+            "誤差レベルの大吉",
+            "存在がラッキー賞",
             "超絶どうでもいい吉",
             "たぶん大吉（知らんけど）",
             "小指の爪だけ大吉",
@@ -694,18 +878,28 @@
             "だいたい吉",
             "省エネモードの吉",
             "空気を読んだ中吉",
-            "逆にすごい無吉"
+            "逆にすごい無吉",
+            "おやつ食べたら大吉",
+            "息してるだけで優勝"
         ];
 
-        // 2. お告げ（45種）
+        // 2. お告げ（75種）
         const MESSAGES = [
+            "今日のあなたの運勢は、冷蔵庫の奥にある賞味期限不明のドレッシングに委ねられています。",
+            "Wi-Fiのアンテナが1本減るたびに、あなたの心の余裕が3%増えます。",
+            "今すぐ深呼吸を1回すると、世界中のどこかで誰かがくしゃみをします。知らんけど。",
+            "今日のあなたは無敵です。ただしコンビニのレジ袋をうまく開けられない呪いにかかっています。",
+            "占うまでもなく、今日は美味しいものを食べて早く寝るのが大正解です。",
+            "スマホの充電が20%を切った瞬間、あなたの隠れた才能（昼寝）が開花します。",
+            "左足の小指をタンスの角にぶつける確率は0.02%ですが、心の準備だけはしておきましょう。",
+            "今日すれ違うハトの3羽に1羽は、あなたのことを『ちょっと羨ましいな』と思っています。",
+            "悩んでいることの8割は、おやつを食べると一時的にどうでもよくなります。",
+            "今日は『了解（たぶん）』の精神で乗り切ると、なぜか全部うまくいきます。",
             "今日は左足から靴下を履くと、特に何も起きません。",
             "遠くから犬の鳴き声が聞こえたら、それはたぶん犬です。",
             "財布の中の小銭を数えると、今持っている小銭の合計金額がわかります。",
-            "冷蔵庫の奥にある謎のタレがあなたを見守っています。",
             "夕方になるとだんだん暗くなるでしょう。",
             "今日あなたが吸った空気は、だいたい窒素と酸素でできています。",
-            "スマホの充電が10%を切ると、少しだけ焦る予感。",
             "水は飲むと喉が潤いますが、飲みすぎるとお腹がタプタプになります。",
             "今日すれ違う人の9割は、あなたのことを知りません。",
             "靴ひもがほどけていたら、結び直すと歩きやすくなります。",
@@ -743,17 +937,43 @@
             "温かい飲み物は冷めるとぬるくなります。",
             "カレンダーを見ると、今日が何月何日か確認できます。",
             "特に理由がなくても、おやつを食べていい日です。",
-            "このお告げを読み終えると、数秒の時間が経過しています。"
+            "このお告げを読み終えると、数秒の時間が経過しています。",
+            "冷蔵庫のドアを開けた瞬間、何を取りに来たか忘れる確率が64%上昇しています。",
+            "今日のあなたのオーラは『炊きたての白米』に酷似しています。",
+            "急いでいるときに限って、前の人の歩く速度が絶妙にゆっくりになります。",
+            "洗濯物を干した直後に空を見上げると、雲が意味深な形をしています。",
+            "今日あなたが発する『まあいっか』は、世界を少しだけ平和にします。",
+            "スマホを顔面に落とすリスクが潜んでいます。寝転びながらの操作は慎重に。",
+            "自動販売機のルーレットが当たる気配は1ミリもありませんが、飲み物は買えます。",
+            "『あと5分だけ寝よう』と思った瞬間の5分は、体感0.3秒で過ぎ去ります。",
+            "今日あなたに近づく幸運は、だいたい猫の気まぐれと同じ速度でやってきます。",
+            "コンビニで新商品を見かけると、つい手に取ってしまう星の配置です。",
+            "過去の恥ずかしい記憶を急に思い出したら、大きく首を振ってリセットしましょう。",
+            "今日のあなたは、普段より0.5ミリだけ背が伸びている気がします。",
+            "電子レンジの『チン！』という音に少しだけ驚くかもしれません。",
+            "お気に入りの靴下を履くと、気分が2%だけ上向きます。",
+            "検索しようとしてブラウザを開いたのに、何を検索するか忘れる予感。",
+            "今日あなたが飲むお茶は、いつもよりちょっとだけ優しい味がします。",
+            "電車の座席で隣に座る人が、あなたと同じくらい眠そうです。",
+            "部屋の隅にあるホコリは、見なかったことにすると消滅します（しません）。",
+            "『明日からダイエットする』と宣言すると、今日のお菓子が美味しくなります。",
+            "今日の運勢は星3つです。何点満点かは秘密です。",
+            "くつろぎすぎてソファと一体化しかけていますが、正常な反応です。",
+            "水晶玉が『今日はもう頑張らなくていいよ』と小声で言っています。"
         ];
 
-        // 3. ラッキーアイテム（28種）
+        // 3. ラッキーアイテム（38種）
         const ITEMS = [
-            "片方だけの靴下",
-            "コンビニの割り箸（袋がちょっと破れてるやつ）",
+            "昨日食べたものの記憶",
+            "片方だけ見つからない靴下",
+            "コンビニの割り箸の袋",
+            "充電残量12%のスマホ",
+            "開封済みの湿気たせんべい",
+            "使い切ったボールペンの芯",
+            "空気の抜けたバランスボール",
             "昨日のレシート",
             "電池が切れかけのリモコン",
             "丸めたティッシュ",
-            "インクが出そうで出ないボールペン",
             "パンの袋を留めるプラスチックのやつ",
             "使っていないポイントカード",
             "キャップをなくしたリップクリーム",
@@ -775,11 +995,22 @@
             "乾ききっていないタオル",
             "1円玉（平成のやつ）",
             "読みかけの本のしおり",
-            "特に意味のないメモ用紙"
+            "特に意味のないメモ用紙",
+            "コンビニのチキンが入っていた紙袋",
+            "フタがちょっと緩い水筒",
+            "昔もらったポケットティッシュ",
+            "インクが薄いスタンプカード",
+            "片耳だけ行方不明のワイヤレスイヤホンケース",
+            "冷蔵庫の卵ケースの空きスペース"
         ];
 
-        // 4. ラッキーカラー（24種：名前＋色見本HEX）
+        // 4. ラッキーカラー（30種：名前＋色見本HEX）
         const COLORS = [
+            { name: "ほぼ透明な水色", hex: "#bae6fd" },
+            { name: "夕暮れのWi-Fi色", hex: "#818cf8" },
+            { name: "徹夜明けの白", hex: "#f1f5f9" },
+            { name: "存在しない紫", hex: "#c084fc" },
+            { name: "湯上がりピンク", hex: "#f9a8d4" },
             { name: "透明", hex: "rgba(255,255,255,0.18)" },
             { name: "だいたい茶色", hex: "#8b5a2b" },
             { name: "見なかったことにする色", hex: "#475569" },
@@ -803,11 +1034,17 @@
             { name: "アルミホイルの銀色", hex: "#cbd5e1" },
             { name: "名前をつけるほどでもない色", hex: "#a1a1aa" },
             { name: "目をつぶったときの裏側の色", hex: "#27182e" },
-            { name: "黒に近い紺", hex: "#172554" }
+            { name: "黒に近い紺", hex: "#172554" },
+            { name: "冷めた味噌汁の茶色", hex: "#92400e" }
         ];
 
-        // 5. ラッキーアクション（24種）
+        // 5. ラッキーアクション（32種）
         const ACTIONS = [
+            "スマホを置いて天井を5秒見つめる",
+            "語尾に小さく『知らんけど』とつける",
+            "冷蔵庫を開けて何も取らずに閉める",
+            "エアギターを1フレーズだけ弾く",
+            "猫背を3ミリだけ伸ばす",
             "3秒だけ天井を見つめてすぐ忘れる",
             "スマホを置いて5秒後にまた見る",
             "深呼吸して『まあいっか』とつぶやく",
@@ -819,7 +1056,6 @@
             "背筋を伸ばして3秒で元に戻す",
             "右手を上げてすぐ下ろす",
             "遠くの一点を5秒間ぼーっと見る",
-            "冷蔵庫を開けて何も取らずに閉める",
             "小声で『なるほどね』と言ってみる",
             "手のひらを眺めて手相があることを確認する",
             "ゆっくりまばたきを2回する",
@@ -831,11 +1067,19 @@
             "心の中で自分をなんとなく褒める",
             "耳たぶを1回だけつまむ",
             "空気を吸って吐く",
-            "そのままの姿勢で3秒静止する"
+            "そのままの姿勢で3秒静止する",
+            "心の中で水晶玉にハイタッチする",
+            "『了解（たぶん）』と小さくつぶやく",
+            "両手をぶらぶらさせて脱力する",
+            "お気に入りの飲み物を一口だけ味わう"
         ];
 
-        // 6. 適当度メーター（16種：パーセンテージ＋一言ツッコミ）
+        // 6. 適当度メーター（24種：0%〜100%バー＋ツッコミ付き）
         const RANDOMNESS_METERS = [
+            { percent: 100, comment: "もはや占う気ゼロ" },
+            { percent: 99, comment: "サイコロを振る手間すら惜しんだ結果" },
+            { percent: 100, comment: "目をつぶってキーボードを叩いたお告げ" },
+            { percent: 0, comment: "逆に怖いくらい真面目に占った（嘘）" },
             { percent: 98, comment: "ほぼ勘とノリだけで決めました" },
             { percent: 100, comment: "純度100%の完全サイコロ任せ" },
             { percent: 99, comment: "除菌レベルで根拠を取り除きました" },
@@ -851,7 +1095,11 @@
             { percent: 89, comment: "そこそこ適当なので真に受けないでね" },
             { percent: 97, comment: "コイントスの裏表で決めました" },
             { percent: 94, comment: "夜空の星たちも苦笑いしています" },
-            { percent: 100, comment: "あみだくじを適当に横線だらけにしました" }
+            { percent: 100, comment: "あみだくじを適当に横線だらけにしました" },
+            { percent: 3, comment: "3%だけ真面目に考えたら眠くなりました" },
+            { percent: 99, comment: "適当すぎて水晶玉も照れています" },
+            { percent: 100, comment: "AIと乱数が手を組んだ完全なるノリ" },
+            { percent: 88, comment: "今日の気分はだいたいこんな感じです" }
         ];
 
         // ==========================================
@@ -860,10 +1108,10 @@
         let isRolling = false;
         let currentFortune = null;
         let fortuneHistory = [];
-        const STORAGE_KEY = 'tekitou_uranai_history_v2';
+        const STORAGE_KEY = 'tekitou_uranai_history_v3';
 
         window.addEventListener('DOMContentLoaded', () => {
-            initAppIconAndManifest();
+            initAssetsAndManifest();
             createStarfield();
             loadHistoryFromStorage();
         });
@@ -872,11 +1120,11 @@
         function createStarfield() {
             const container = document.getElementById('starfield');
             const symbols = ['✦', '✧', '・', '○', '☆', '⋆'];
-            const count = 24;
+            const count = 26;
 
             for (let i = 0; i < count; i++) {
                 const el = document.createElement('span');
-                el.className = 'star text-purple-200/40 select-none';
+                el.className = 'star text-purple-200/45 select-none';
                 el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
                 el.style.left = `${Math.random() * 100}vw`;
                 el.style.top = `${Math.random() * 100}vh`;
@@ -953,7 +1201,7 @@
 
                 addToHistory(fortune);
                 isRolling = false;
-            }, 1080);
+            }, 1050);
         }
 
         function generateRandomFortune() {
@@ -990,7 +1238,42 @@
         }
 
         // ==========================================
-        // 5. 履歴管理（localStorage連携・直近5件）
+        // 5. ワンタップX（旧Twitter）投稿機能
+        // ==========================================
+        function buildXIntentUrl(fortune) {
+            const tweetText = [
+                `🔮すっごい適当な占い結果🔮`,
+                `【運勢】${fortune.rank}`,
+                `【お告げ】${fortune.message}`,
+                `【ラッキーアイテム】${fortune.item}`,
+                `【適当度】${fortune.randomPercent}%`,
+                `#すっごい適当な占い`
+            ].join('\n');
+
+            let intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
+
+            // http / https 環境で公開されている場合はアプリURLも自動付与
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                intentUrl += `&url=${encodeURIComponent(window.location.href)}`;
+            }
+            return intentUrl;
+        }
+
+        function postToX() {
+            if (!currentFortune) return;
+            const url = buildXIntentUrl(currentFortune);
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function postHistoryToX(index) {
+            const item = fortuneHistory[index];
+            if (!item) return;
+            const url = buildXIntentUrl(item);
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // ==========================================
+        // 6. 履歴管理（localStorage連携・直近5件）
         // ==========================================
         function addToHistory(fortune) {
             fortuneHistory.unshift(fortune);
@@ -1030,18 +1313,25 @@
                 return;
             }
 
-            listEl.innerHTML = fortuneHistory.map(item => `
-                <div class="bg-white/5 border border-white/10 rounded-xl p-2.5 flex flex-col gap-1">
+            listEl.innerHTML = fortuneHistory.map((item, idx) => `
+                <div class="bg-white/5 border border-white/10 rounded-xl p-2.5 flex flex-col gap-1.5">
                     <div class="flex items-center justify-between text-[11px] text-purple-300">
                         <span class="font-bold text-amber-300">【${escapeHtml(item.rank)}】</span>
-                        <span>${escapeHtml(item.time)}</span>
+                        <div class="flex items-center gap-2">
+                            <span>${escapeHtml(item.time)}</span>
+                            <button onclick="postHistoryToX(${idx})" title="この結果をXにポスト" class="bg-zinc-950 hover:bg-zinc-800 text-white border border-white/25 rounded-md px-2 py-0.5 text-[10px] font-bold flex items-center gap-1 cursor-pointer">
+                                <span>𝕏</span>
+                                <span>ポスト</span>
+                            </button>
+                        </div>
                     </div>
                     <p class="text-slate-200 leading-snug">${escapeHtml(item.message)}</p>
-                    <div class="text-[10px] text-slate-400 mt-0.5 flex flex-wrap items-center gap-x-2">
+                    <div class="text-[10px] text-slate-400 flex flex-wrap items-center gap-x-2">
                         <span>🎁 ${escapeHtml(item.item)}</span>
                         <span class="inline-flex items-center gap-1">
                             🎨 <span class="inline-block w-2.5 h-2.5 rounded-full border border-white/40" style="background-color:${escapeHtml(item.colorHex || '#a855f7')}"></span> ${escapeHtml(item.colorName || item.color || '')}
                         </span>
+                        <span>📊 ${escapeHtml(item.randomPercent ?? 99)}%</span>
                     </div>
                 </div>
             `).join('');
@@ -1056,55 +1346,69 @@
         }
 
         // ==========================================
-        // 6. ホーム画面アイコンモーダル & ダウンロード処理
+        // 7. ホーム画面アイコン & OGP画像モーダル・ダウンロード処理
         // ==========================================
-        function openIconModal() {
-            const modal = document.getElementById('icon-modal');
+        function openAssetModal() {
+            const modal = document.getElementById('asset-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
 
-        function closeIconModal() {
-            const modal = document.getElementById('icon-modal');
+        function closeAssetModal() {
+            const modal = document.getElementById('asset-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
 
-        function closeIconModalOnBackdrop(event) {
+        function closeAssetModalOnBackdrop(event) {
             if (event.target === event.currentTarget) {
-                closeIconModal();
+                closeAssetModal();
             }
         }
 
         function downloadAppIcon() {
             if (!generatedIconDataUrl) return;
-            const link = document.createElement('a');
-            link.href = generatedIconDataUrl;
-            link.download = 'icon.png';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            triggerDownload(generatedIconDataUrl, 'icon.png');
             showToast('icon.png を保存しました！');
         }
 
+        function downloadOgpImage() {
+            if (!generatedOgpDataUrl) return;
+            triggerDownload(generatedOgpDataUrl, 'ogp.png');
+            showToast('ogp.png を保存しました！');
+        }
+
+        function triggerDownload(dataUrl, filename) {
+            const link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
         // ==========================================
-        // 7. クリップボードコピー & トースト通知
+        // 8. クリップボードコピー & トースト通知
         // ==========================================
         function copyResult() {
             if (!currentFortune) return;
 
-            const shareText = [
-                `🔮 すっごい適当な占い 🔮`,
-                `━━━━━━━━━━━━━━`,
-                `✨ 運勢：【${currentFortune.rank}】`,
-                `📜 お告げ：${currentFortune.message}`,
-                `🎁 ラッキーアイテム：${currentFortune.item}`,
-                `🎨 ラッキーカラー：${currentFortune.colorName}`,
-                `🏃 ラッキーアクション：${currentFortune.action}`,
-                `📊 適当度：${currentFortune.randomPercent}%（${currentFortune.randomComment}）`,
-                `━━━━━━━━━━━━━━`,
+            const shareLines = [
+                `🔮すっごい適当な占い結果🔮`,
+                `【運勢】${currentFortune.rank}`,
+                `【お告げ】${currentFortune.message}`,
+                `【ラッキーアイテム】${currentFortune.item}`,
+                `【ラッキーカラー】${currentFortune.colorName}`,
+                `【ラッキーアクション】${currentFortune.action}`,
+                `【適当度】${currentFortune.randomPercent}%（${currentFortune.randomComment}）`,
                 `#すっごい適当な占い`
-            ].join('\n');
+            ];
+
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                shareLines.push(window.location.href);
+            }
+
+            const shareText = shareLines.join('\n');
 
             const textArea = document.createElement('textarea');
             textArea.value = shareText;
